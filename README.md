@@ -8,21 +8,18 @@ Collaborate on text documents, spreadsheets, and presentations right where you m
 - **Edit documents directly in Trello.** Open DOCX, XLSX, and PPTX files from any card, right in your browser.
 - **Collaborate in real time.** Co-edit documents with teammates using Fast or Strict mode, plus Track Changes, Comments, and built-in Chat.
 - **Keep files secure.** Enable JWT protection for secure token-based file access.
-- **Stay organized.** All file updates are stored as new versions inside the same Trello card.
-
-<p align="center">
-  <a href="https://www.onlyoffice.com/office-for-trello">
-    <img width="800" src="https://www.onlyoffice.com/images/templates/office-for-trello/hero/main@2x.png" alt="ONLYOFFICE Trello Power-Up">
-  </a>
-</p>
+- **Stay organized.** After each editing session, the updated file is saved to the same Trello card as a new attachment with the same name.
 
 ## Running ONLYOFFICE Docs
 
 To start editing documents in Trello, you need an instance of [ONLYOFFICE Docs](https://www.onlyoffice.com/docs). You have two ways of doing this.
 
-### ☁️ Option 1: ONLYOFFICE Docs Cloud
-No installation needed — just [register here](https://www.onlyoffice.com/docs-registration) and get instant access.
-Your registration email includes all required connection details, including the **Document Server address** and **JWT credentials**.
+### ☁️ Option 1: ONLYOFFICE Docs Connect
+No installation needed — Docs Connect is hosted in the ONLYOFFICE cloud.
+
+1. [Create an ONLYOFFICE cloud account](https://www.onlyoffice.com/signup) or sign in to your existing one.
+2. Go to **Developer Tools -> Docs Connect** and start the free 30-day trial.
+3. Copy the **Address**, **JWT header**, and **Secret key** of your instance from the **Statistics** tab. You will need them to configure the Power-Up.
 
 ### 🏠 Option 2: Self-hosted ONLYOFFICE Docs
 Install ONLYOFFICE Docs on your own infrastructure for full control.
@@ -30,7 +27,7 @@ You have two main choices for the ONLYOFFICE Document Server:
 
 * **Community Edition (Free)**: Ideal for small teams and personal use.
   * The **recommended** installation method is [Docker](https://github.com/onlyoffice/Docker-DocumentServer).
-  * To install it on Debian, Ubuntu, or other derivatives, click [here](https://helpcenter.onlyoffice.com/docs/installation/docs-community-install-ubuntu.aspx).
+  * To install it on Debian, Ubuntu, or other derivatives, click [here](https://helpcenter.onlyoffice.com/docs/installation/community/linux/installing/install-ubuntu).
 * **Enterprise Edition**: Provides scalability for larger organizations. To install, click [here](https://helpcenter.onlyoffice.com/docs/installation/enterprise).
 
 Community Edition vs Enterprise Edition comparison can be found [here](#onlyoffice-docs-editions).
@@ -53,11 +50,11 @@ Let's hook up your ONLYOFFICE Power-Up for Trello so you can begin editing files
 
 2. **Enter configuration details in Trello**
 
-    - After installing the Power-Up you'll see the ONLYOFFICE button in the card sidebar. Click it and then **Settings**.
-    - Enter the following details:
-        - **Document Server Address**: The URL of your Docs instance (cloud or on-premises).
-        - **JWT Secret** (strongly recommended): Enables secure token-based access to documents. [Learn more](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/)
-        - **JWT Header**: If you have custom header naming in your Docs setup, enter it here.
+    - Open the board menu and go to **Power-Ups -> ONLYOFFICE -> Settings -> Edit Power-Up settings**.
+    - Enter the following details (all fields are required):
+        - **Document Server Address**: The URL of your Docs instance (Docs Connect or self-hosted).
+        - **JWT Secret** (required): Enables secure token-based access to documents. [Learn more](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/)
+        - **JWT Header** (required): `AuthorizationJWT` for Docs Connect, `Authorization` for self-hosted ONLYOFFICE Docs by default. If you changed the header name in your Docs setup, enter your own value.
 
     <p align="center">
       <a href="https://www.onlyoffice.com/office-for-trello">
@@ -72,15 +69,15 @@ Let's hook up your ONLYOFFICE Power-Up for Trello so you can begin editing files
 Once connected, you can start editing right away — no extra logins needed.
 
 1. Open a Trello card that contains a document (DOCX, XLSX, or PPTX).
-2. Click the **ONLYOFFICE** button on the right Power-Ups panel.
-3. The document opens in an embedded editor powered by ONLYOFFICE Docs.
+2. Click the **ONLYOFFICE** button on the right Power-Ups panel. The list of files attached to the card opens.
+3. Select the file you need. The document opens in an embedded editor powered by ONLYOFFICE Docs.
 
 You can:
 - View or edit depending on your access level.
 - Collaborate with other Trello users in real time.
-- Use comments, chat, version history, and change tracking.
+- Use comments, chat, and change tracking.
 
-When you save changes, the updated version appears as a **new file** on the same card — preserving the original.
+After each editing session, the updated document appears on the same card as a **new attachment with the same name** — preserving the original.
 <p align="center">
   <a href="https://www.onlyoffice.com/office-for-trello">
     <img width="600" src="https://static-blog.onlyoffice.com/wp-content/uploads/2024/11/12120520/2.-powerupOpen.png" alt="ONLYOFFICE Trello Power-Up">
@@ -111,7 +108,7 @@ The table below will help you to make the right choice.
 | Pricing and licensing | Community Edition | Enterprise Edition |
 | ------------- | ------------- | ------------- |
 | | [Get it now](https://www.onlyoffice.com/download-community?utm_source=github&utm_medium=cpc&utm_campaign=GitHubTrello#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download?utm_source=github&utm_medium=cpc&utm_campaign=GitHubTrello#docs-enterprise)  |
-| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/docs-enterprise-prices?utm_source=github&utm_medium=cpc&utm_campaign=GitHubTrello)  |
+| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/pricing?utm_source=github&utm_medium=cpc&utm_campaign=GitHubTrello)  |
 | Number of users | up to 20 recommended | As in chosen pricing plan |
 | License | GNU AGPL v.3 | Proprietary |
 | **Support** | **Community Edition** | **Enterprise Edition** |
